@@ -1,0 +1,22 @@
+name: Netleap Zero Trust
+description: Connect GitHub Actions runners to private Resources through Netleap, and remove the device when the job ends.
+author: Netleap
+branding:
+  icon: shield
+  color: green
+inputs:
+  service-key:
+    description: A Netleap Service Key, or a pre-authorized device key. Store it as an encrypted secret.
+    required: true
+  hostname:
+    description: Device name shown on the Devices page. Defaults to gha-<run ID>-<run attempt>.
+    required: false
+    default: ""
+  version:
+    description: Netleap Linux client version to install, such as 0.3.0. Defaults to the latest release.
+    required: false
+    default: latest
+runs:
+  using: node24
+  main: main.js
+  post: post.js
