@@ -6,43 +6,44 @@ body:
     id: background
     attributes:
       label: Background
-      description: Explain what prompted the task, what is already known, and any relevant deadline.
-    validations:
-      required: true
+      description: Include existing facts only if they affect the task.
+      value: "- None"
   - type: textarea
     id: goal
     attributes:
       label: Goal
-      description: What deliverable, decision, or verification result should be available when the task ends?
+      description: "State the original task: what should be delivered, performed, or verified?"
     validations:
       required: true
   - type: input
     id: branch
     attributes:
       label: Branch name
-      description: Give the branch if known. Use “Undecided” if it is not set or “Not applicable” for a release check or operational task.
+      description: Enter a branch only if one is already assigned to this issue.
+      value: "- None"
   - type: textarea
     id: scope
     attributes:
       label: Scope
-      description: List the affected versions, environments, workflows, or documentation.
-    validations:
-      required: true
+      description: List the actual systems, environments, or people involved, if known.
+      value: "- None"
   - type: textarea
     id: references
     attributes:
       label: Reference documents
-      description: Optional. Link any public guide, specification, or constraint that helps explain this issue and say what to look for.
+      description: Include only public documents someone needs to read before starting.
+      value: "- None"
   - type: textarea
     id: notes
     attributes:
       label: Notes
-      description: Mention prerequisites, permissions, sequencing, or cleanup needs. Keep account details and credentials private.
+      description: Include specific permissions, deadlines, or dependencies if applicable.
+      value: "- None"
   - type: textarea
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: List each deliverable or observable check and how a reviewer can verify it.
-      placeholder: "- [ ] The result records the action version, runner, and outcome of the agreed check."
+      description: Use one - [ ] entry per result that a reviewer can check.
+      placeholder: "- [ ] …"
     validations:
       required: true

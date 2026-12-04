@@ -6,43 +6,44 @@ body:
     id: background
     attributes:
       label: Background
-      description: Which action version, runner, and workflow step were involved? Give the steps, actual output, and frequency.
-    validations:
-      required: true
+      description: If known, give the version, observed behavior, and steps to reproduce.
+      value: "- None"
   - type: textarea
     id: goal
     attributes:
       label: Goal
-      description: What result should the same workflow produce under those conditions?
+      description: State what the original operation should produce.
     validations:
       required: true
   - type: input
     id: branch
     attributes:
       label: Branch name
-      description: Give the branch if known. Use “Undecided” if it is not set or “Not applicable” for a release check or operational task.
+      description: Enter a branch only if one is already assigned to this issue.
+      value: "- None"
   - type: textarea
     id: scope
     attributes:
       label: Scope
-      description: Which runners, inputs, or workflows are affected? Describe the impact on users.
-    validations:
-      required: true
+      description: List affected runners, workflows, or users if known.
+      value: "- None"
   - type: textarea
     id: references
     attributes:
       label: Reference documents
-      description: Optional. Link any public guide, specification, or constraint that helps explain this issue and say what to look for.
+      description: Include only public documents someone needs to read before starting.
+      value: "- None"
   - type: textarea
     id: notes
     attributes:
       label: Notes
-      description: Include any prerequisites, relevant settings, or workarounds. Redact credentials from logs and examples.
+      description: Include specific permissions, deadlines, or dependencies if applicable.
+      value: "- None"
   - type: textarea
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: List observable results that confirm the fix and any neighboring workflow that must still work.
-      placeholder: "- [ ] Running the same workflow on the affected runner produces the expected output."
+      description: Use one - [ ] entry per observable result that confirms the fix.
+      placeholder: "- [ ] …"
     validations:
       required: true

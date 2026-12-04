@@ -6,43 +6,44 @@ body:
     id: background
     attributes:
       label: Background
-      description: Who is trying to use the action, in what workflow, and what is difficult today?
-    validations:
-      required: true
+      description: Describe a known use case or limitation if it adds context.
+      value: "- None"
   - type: textarea
     id: goal
     attributes:
       label: Goal
-      description: Describe the capability a user should have when this feature is complete.
+      description: "State the original request: who needs it and what should they be able to do?"
     validations:
       required: true
   - type: input
     id: branch
     attributes:
       label: Branch name
-      description: Give the branch if known. Use “Undecided” if it is not set or “Not applicable” for a release check or operational task.
+      description: Enter a branch only if one is already assigned to this issue.
+      value: "- None"
   - type: textarea
     id: scope
     attributes:
       label: Scope
-      description: Which workflows, runners, inputs, or outputs would change? State the intended limits.
-    validations:
-      required: true
+      description: List affected workflows, users, or platforms if known.
+      value: "- None"
   - type: textarea
     id: references
     attributes:
       label: Reference documents
-      description: Optional. Link any public guide, specification, or constraint that helps explain this issue and say what to look for.
+      description: Include only public documents someone needs to read before starting.
+      value: "- None"
   - type: textarea
     id: notes
     attributes:
       label: Notes
-      description: Mention dependencies, compatibility expectations, and decisions that still need confirmation.
+      description: Include specific permissions, deadlines, or dependencies if applicable.
+      value: "- None"
   - type: textarea
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: List checks that show the intended users can complete the new workflow.
-      placeholder: "- [ ] A user can run the action with the proposed input and observe the documented result."
+      description: Use one - [ ] entry per result that a user can verify.
+      placeholder: "- [ ] …"
     validations:
       required: true
