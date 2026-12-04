@@ -1,0 +1,49 @@
+name: Report a bug
+description: Describe the observed behavior, how to reproduce it, and the expected result.
+type: Bug
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: Background
+      description: If known, give the version, observed behavior, and steps to reproduce.
+      value: "- None"
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: State what the original operation should produce.
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branch name
+      description: Enter a branch only if one is already assigned to this issue.
+      value: "- None"
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: List affected runners, workflows, or users if known.
+      value: "- None"
+  - type: textarea
+    id: references
+    attributes:
+      label: Reference documents
+      description: Include only public documents someone needs to read before starting.
+      value: "- None"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Include specific permissions, deadlines, or dependencies if applicable.
+      value: "- None"
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Use one - [ ] entry per observable result that confirms the fix.
+      placeholder: "- [ ] …"
+    validations:
+      required: true
