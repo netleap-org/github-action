@@ -55,3 +55,7 @@ If the runner is lost before the job ends, the device stays in your network, off
 ## Support
 
 Documentation: [netleap.org/docs](https://www.netleap.org/docs). Questions and problems: [support@netleap.org](mailto:support@netleap.org) or [netleap.org/support](https://www.netleap.org/support).
+
+## Development
+
+Report public bugs and feature requests in [Issues](https://github.com/netleap-org/github-action/issues). Run `node --test lib.test.js` locally. For the branch and review workflow, see [AGENTS.md](AGENTS.md).
