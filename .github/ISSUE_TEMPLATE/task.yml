@@ -1,0 +1,48 @@
+name: Request a task
+description: Define an operational, maintenance, or verification task with a clear outcome.
+type: Task
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: Background
+      description: Explain what prompted the task, what is already known, and any relevant deadline.
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What deliverable, decision, or verification result should be available when the task ends?
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branch name
+      description: Give the branch if known. Use “Undecided” if it is not set or “Not applicable” for a release check or operational task.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: List the affected versions, environments, workflows, or documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Reference documents
+      description: Optional. Link any public guide, specification, or constraint that helps explain this issue and say what to look for.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Mention prerequisites, permissions, sequencing, or cleanup needs. Keep account details and credentials private.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List each deliverable or observable check and how a reviewer can verify it.
+      placeholder: "- [ ] The result records the action version, runner, and outcome of the agreed check."
+    validations:
+      required: true

@@ -1,0 +1,48 @@
+name: Report a bug
+description: Describe the observed behavior, how to reproduce it, and the expected result.
+type: Bug
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: Background
+      description: Which action version, runner, and workflow step were involved? Give the steps, actual output, and frequency.
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What result should the same workflow produce under those conditions?
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branch name
+      description: Give the branch if known. Use “Undecided” if it is not set or “Not applicable” for a release check or operational task.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Which runners, inputs, or workflows are affected? Describe the impact on users.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Reference documents
+      description: Optional. Link any public guide, specification, or constraint that helps explain this issue and say what to look for.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Include any prerequisites, relevant settings, or workarounds. Redact credentials from logs and examples.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable results that confirm the fix and any neighboring workflow that must still work.
+      placeholder: "- [ ] Running the same workflow on the affected runner produces the expected output."
+    validations:
+      required: true
