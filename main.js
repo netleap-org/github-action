@@ -4,7 +4,18 @@ const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { input, packageUrl, defaultHostname, run, sleep, fail } = require("./lib");
+const {
+  input,
+  packageUrl,
+  checksumsUrl,
+  packageFilename,
+  curlArgs,
+  verifyChecksum,
+  defaultHostname,
+  run,
+  sleep,
+  fail,
+} = require("./lib");
 
 const SOCKET = "/run/netleap/daemon.sock";
 
@@ -15,9 +26,18 @@ try {
   if (process.platform !== "linux") fail("Netleap's GitHub Action runs on Linux runners only");
 
   const url = packageUrl(input("version") || "latest", process.arch);
-  const deb = path.join(process.env.RUNNER_TEMP || os.tmpdir(), "netleap.deb");
-  run("curl", ["-fsSL", "--retry", "3", "-o", deb, url]);
-  run("sudo", ["apt-get", "install", "-y", "-qq", "-o", "DPkg::Lock::Timeout=300", deb]);
+  const tempDir = process.env.RUNNER_TEMP || os.tmpdir();
+  const deb = path.join(tempDir, "netleap.deb");
+  const sums = path.join(tempDir, "netleap.SHA256SUMS");
+  try {
+    run("curl", curlArgs(deb, url));
+    run("curl", curlArgs(sums, checksumsUrl(url)));
+    verifyChecksum(deb, fs.readFileSync(sums, "utf8"), packageFilename(url));
+    run("sudo", ["apt-get", "install", "-y", "-qq", "-o", "DPkg::Lock::Timeout=300", deb]);
+  } finally {
+    fs.rmSync(deb, { force: true });
+    fs.rmSync(sums, { force: true });
+  }
   // Recorded before connecting so the post step also cleans up after a failed connect.
   fs.appendFileSync(process.env.GITHUB_STATE, "installed=true\n");
 

@@ -39,7 +39,7 @@ The retry in the last step matters: the route to a Domain Resource's address can
 
 ## How it works
 
-1. Downloads the Netleap Linux package for the runner's architecture (x64 or arm64) from `downloads.netleap.org` and installs it. The package starts the Netleap service.
+1. Downloads the Netleap Linux package for the runner's architecture (x64 or arm64) from `downloads.netleap.org`, verifies it against `SHA256SUMS`, and installs it. The package starts the Netleap service.
 2. Waits for the service, then runs `netleap up` with the key on standard input, so the key never shows up in the process list or the log.
 3. Fails the step unless `netleap status` reports the device as connected.
 4. After the job, purges the package, which removes the device from your network.
